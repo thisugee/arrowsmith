@@ -1,0 +1,30 @@
+name: An arrow that comes out wrong
+description: An end in the wrong place, a route that doubles back, a label in the wrong spot
+labels: [bug]
+body:
+  - type: textarea
+    id: input
+    attributes:
+      label: The targets and the arrow
+      description: The `Target`s the arrow attaches to and the `Arrow` you passed, as JSON, so it can become a test
+      render: json
+    validations:
+      required: true
+  - type: input
+    id: call
+    attributes:
+      label: The function you called
+      placeholder: resolveArrowPoints, moveElbowSegment, getArrowLabelPoint…
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected, and what you got
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else
+      description: The arrowsmith version, and a screenshot if it helps

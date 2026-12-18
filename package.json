@@ -1,0 +1,72 @@
+{
+  "name": "arrowsmith",
+  "version": "0.1.0",
+  "description": "Arrows that connect shapes and points: rectangles, circles and polygons, turned or not; straight, curved, arc and elbow routes with draggable segments; labels; and an optional hand-drawn finish.",
+  "license": "MIT",
+  "author": "Ugochukwu Nneji <talktougee@gmail.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/thisugee/arrowsmith.git"
+  },
+  "homepage": "https://github.com/thisugee/arrowsmith#readme",
+  "bugs": {
+    "url": "https://github.com/thisugee/arrowsmith/issues"
+  },
+  "keywords": [
+    "arrow",
+    "connector",
+    "elbow",
+    "orthogonal",
+    "routing",
+    "diagram",
+    "flowchart",
+    "whiteboard",
+    "canvas",
+    "svg",
+    "sketch",
+    "perfect-arrows",
+    "no-dependencies"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    }
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.cts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsdown",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.lib.json",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check:package": "publint --strict && attw --pack .",
+    "demo": "vite demo --port 3832 --strictPort",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.6",
+    "@types/node": "^24.19.2",
+    "@typescript/native": "npm:typescript@^7.0.2",
+    "prettier": "^3.10.3",
+    "publint": "^0.3.25",
+    "tsdown": "0.23.1",
+    "typescript": "npm:@typescript/typescript6@~6.0.2",
+    "vite": "^8.3.8",
+    "vitest": "^5.1.0"
+  },
+  "packageManager": "pnpm@12.30.1"
+}
